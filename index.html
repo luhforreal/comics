@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="description" content="Découvrez et explorez les univers DC Comics et Marvel.">
+  <title>PANEL — Comics, sans limites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0e17;
+      --surface: #111827;
+      --surface-raised: #171f2e;
+      --accent: #0074e4;
+      --accent-2: #51a8ff;
+      --accent-soft: rgba(0, 116, 228, .18);
+      --text: #f7f9fc;
+      --muted: #8d99aa;
+      --line: rgba(255,255,255,.09);
+      --hero-image: linear-gradient(90deg, #0a0e17 0%, rgba(10,14,23,.88) 45%, rgba(10,14,23,.1) 100%), radial-gradient(ellipse at 75% 40%, rgba(0,116,228,.48), transparent 55%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: "DM Sans", sans-serif; transition: background .35s ease; }
+    body[data-theme="absolute"] { --bg: #050505; --surface: #111214; --surface-raised: #1b1d21; --accent: #e60023; --accent-2: #ff3b4e; --accent-soft: rgba(230,0,35,.18); --muted: #96999f; }
+    body[data-theme="marvel"] { --bg: #121212; --surface: #1a1a1a; --surface-raised: #242424; --accent: #ed1d24; --accent-2: #f0b90b; --accent-soft: rgba(237,29,36,.17); --muted: #aaa; }
+    body[data-theme="ultimate"] { --bg: #101518; --surface: #161e20; --surface-raised: #202b2e; --accent: #00f0ff; --accent-2: #70ffbf; --accent-soft: rgba(0,240,255,.15); --muted: #96a6a8; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .topbar { height: 74px; padding: 0 clamp(20px,5vw,76px); display:flex; align-items:center; gap:38px; border-bottom:1px solid var(--line); background:rgba(8,11,17,.83); backdrop-filter:blur(16px); position:sticky; top:0; z-index:20; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; flex:none; }
+    .brand-mark { width:32px; height:32px; display:grid; place-items:center; color:#070a10; background:var(--accent); clip-path:polygon(0 0,100% 0,100% 75%,76% 75%,76% 100%,54% 75%,0 75%); font-family:"Barlow Condensed",sans-serif; font-weight:900; font-size:22px; transition:background .3s; }
+    .brand-name { font-family:"Barlow Condensed",sans-serif; font-size:25px; letter-spacing:2px; font-weight:800; }
+    .brand-name span { color:var(--accent); }
+    .universe-switch { display:flex; align-items:center; padding:4px; background:#151a23; border:1px solid var(--line); border-radius:8px; }
+    .universe-switch button { background:transparent; color:var(--muted); border:0; border-radius:5px; padding:9px 14px; cursor:pointer; font-size:12px; font-weight:700; letter-spacing:.5px; transition:.2s; }
+    .universe-switch button.active { color:white; background:var(--accent); box-shadow:0 4px 14px var(--accent-soft); }
+    .top-spacer { flex:1; }
+    .search { width:min(270px,25vw); height:40px; display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:#111720; padding:0 12px; border-radius:7px; color:var(--muted); }
+    .search svg { width:17px; flex:none; }
+    .search input { width:100%; min-width:0; background:none; outline:0; border:0; color:var(--text); font-size:12px; }
+    .search input::placeholder { color:#778191; }
+    .avatar { width:36px; height:36px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--accent-2); background:var(--accent-soft); font-size:12px; font-weight:700; }
+    main { padding-bottom:64px; }
+    .tabs-wrap { padding:0 clamp(20px,5vw,76px); border-bottom:1px solid var(--line); background:rgba(8,11,17,.72); }
+    .tabs { display:flex; align-items:center; gap:30px; overflow-x:auto; scrollbar-width:none; min-height:55px; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab { height:55px; padding:0 1px; border:0; border-bottom:2px solid transparent; background:transparent; color:#8994a4; white-space:nowrap; cursor:pointer; font-size:12px; font-weight:600; transition:.2s; }
+    .tab:hover,.tab.active { color:#fff; }
+    .tab.active { border-color:var(--accent); }
+    .hero { min-height:405px; margin:0; padding:56px clamp(22px,7vw,105px) 48px; display:flex; align-items:center; position:relative; isolation:isolate; overflow:hidden; background:var(--hero-image); }
+    .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,var(--bg),transparent 30%,transparent 77%,rgba(0,0,0,.2)); }
+    .hero-art { position:absolute; z-index:-2; right:7%; top:-26%; height:145%; width:52%; opacity:.53; background:radial-gradient(ellipse at 55% 40%,var(--accent-soft),transparent 58%),linear-gradient(135deg,transparent 35%,rgba(255,255,255,.035) 35.2%,transparent 35.6%); transform:skewX(-11deg); }
+    .hero-copy { max-width:620px; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--accent-2); text-transform:uppercase; font-weight:700; letter-spacing:2px; font-size:10px; }
+    .eyebrow::before { content:""; width:21px; height:2px; background:var(--accent); }
+    h1 { margin:16px 0 11px; font-family:"Barlow Condensed",sans-serif; font-size:clamp(48px,7.4vw,82px); line-height:.9; text-transform:uppercase; letter-spacing:-1px; font-weight:900; max-width:700px; }
+    h1 .glow { color:var(--accent-2); text-shadow:0 0 40px var(--accent-soft); }
+    .hero-copy p { color:#b3bdca; max-width:500px; line-height:1.75; font-size:13px; margin:19px 0 24px; }
+    .hero-actions { display:flex; gap:11px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:43px; padding:0 18px; border:1px solid transparent; border-radius:5px; text-decoration:none; cursor:pointer; font-size:11px; font-weight:700; letter-spacing:.4px; transition:transform .2s,background .2s,border .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--accent); color:#fff; box-shadow:0 7px 22px var(--accent-soft); }
+    .btn-secondary { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); color:#fff; }
+    .btn svg { width:16px; }
+    .hero-index { position:absolute; right:clamp(24px,6vw,90px); bottom:60px; color:rgba(255,255,255,.35); font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:3px; font-size:12px; }
+    .content { padding:15px clamp(20px,5vw,76px) 0; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; margin:24px 0 19px; gap:20px; }
+    .section-heading h2 { margin:0; font-family:"Barlow Condensed",sans-serif; font-size:27px; text-transform:uppercase; letter-spacing:.6px; }
+    .section-heading p { margin:5px 0 0; color:var(--muted); font-size:11px; }
+    .view-all { color:var(--accent-2); border:0; background:none; cursor:pointer; font-size:11px; font-weight:700; white-space:nowrap; }
+    .grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px 15px; }
+    .comic-card { min-width:0; cursor:pointer; outline:none; }
+    .cover { position:relative; aspect-ratio:2/3; border-radius:5px; overflow:hidden; background:linear-gradient(145deg,var(--cover-a,#17273a),var(--cover-b,#070a10)); border:1px solid rgba(255,255,255,.11); box-shadow:0 8px 18px rgba(0,0,0,.25); transition:transform .25s,box-shadow .25s,border-color .25s; }
+    .comic-card:hover .cover,.comic-card:focus-visible .cover { transform:translateY(-5px) scale(1.015); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent),0 12px 30px var(--accent-soft); }
+    .cover img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; display:block; }
+    .cover::after { content:""; pointer-events:none; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.14),transparent 32%,transparent 63%,rgba(0,0,0,.65)); }
+    .cover-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:14px; text-align:center; }
+    .cover-fallback::before,.cover-fallback::after { content:""; position:absolute; width:145%; height:1px; background:rgba(255,255,255,.18); transform:rotate(-38deg); }
+    .cover-fallback::after { transform:rotate(38deg); }
+    .cover-brand { z-index:1; align-self:flex-start; font-family:"Barlow Condensed",sans-serif; font-size:10px; letter-spacing:2px; color:rgba(255,255,255,.62); }
+    .cover-title { z-index:1; margin:auto 0; color:white; font-family:"Barlow Condensed",sans-serif; font-size:clamp(20px,2.4vw,35px); font-weight:900; line-height:.86; text-transform:uppercase; text-shadow:0 3px 14px rgba(0,0,0,.5); }
+    .cover-title small { display:block; color:var(--accent-2); font-size:.48em; letter-spacing:2px; margin-top:10px; }
+    .cover-issue { position:absolute; z-index:2; left:10px; bottom:9px; font-family:"Barlow Condensed",sans-serif; font-weight:800; letter-spacing:1px; font-size:15px; }
+    .cover-tag { position:absolute; z-index:2; top:9px; left:9px; padding:5px 7px; color:#fff; background:var(--accent); font-size:8px; font-weight:800; letter-spacing:1px; text-transform:uppercase; border-radius:2px; }
+    .card-info { padding:10px 1px 0; }
+    .card-series { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .card-series h3 { margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:700; }
+    .card-series span { color:var(--accent-2); font-family:"Barlow Condensed",sans-serif; font-size:14px; font-weight:700; }
+    .creators,.release { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
+    .creators { margin-top:6px; }
+    .release { margin-top:4px; font-size:9px; color:#687487; }
+    .empty-state { padding:65px 20px; text-align:center; color:var(--muted); grid-column:1/-1; border:1px dashed var(--line); border-radius:8px; }
+    .empty-state strong { display:block; color:var(--text); margin-bottom:8px; }
+    .modal-backdrop { position:fixed; z-index:50; inset:0; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.78); backdrop-filter:blur(9px); }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(790px,100%); max-height:min(88vh,760px); overflow:auto; position:relative; display:grid; grid-template-columns:minmax(180px, .75fr) 1.25fr; gap:28px; padding:28px; border:1px solid rgba(255,255,255,.14); border-radius:10px; background:#10151e; box-shadow:0 30px 100px rgba(0,0,0,.6); }
+    .modal-close { position:absolute; z-index:2; right:14px; top:14px; width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:#1b222d; cursor:pointer; font-size:20px; }
+    .modal-cover { aspect-ratio:2/3; position:relative; overflow:hidden; border-radius:4px; background:linear-gradient(145deg,var(--cover-a,#17273a),var(--cover-b,#070a10)); }
+    .modal-cover img { width:100%; height:100%; object-fit:cover; }
+    .modal-copy { padding:9px 14px 0 0; }
+    .modal-copy h2 { margin:12px 0 4px; font:800 38px/.95 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+    .modal-copy .modal-subtitle { color:var(--accent-2); font-size:12px; }
+    .modal-copy p { color:#aab4c1; line-height:1.75; font-size:12px; }
+    .detail-list { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:20px 0; }
+    .detail-list div { color:var(--muted); font-size:10px; }
+    .detail-list b { display:block; margin-top:4px; color:#f1f3f6; font-size:11px; }
+    .variant-list { display:flex; gap:8px; margin:10px 0 21px; }
+    .variant { width:48px; aspect-ratio:2/3; border:1px solid var(--line); border-radius:3px; background:linear-gradient(145deg,var(--accent-soft),#202631); display:grid; place-items:center; font:800 11px "Barlow Condensed",sans-serif; color:var(--accent-2); }
+    .modal-actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .toast { position:fixed; z-index:60; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:11px 16px; color:#fff; border:1px solid var(--line); border-radius:6px; background:#1a222e; font-size:11px; transition:.25s; }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    .footer { margin:54px clamp(20px,5vw,76px) 0; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; color:#697586; font-size:10px; }
+    @media (max-width:1000px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .topbar { gap:22px; } .hero { min-height:370px; } }
+    @media (max-width:660px) {
+      .topbar { height:auto; min-height:62px; padding:11px 16px; gap:12px; flex-wrap:wrap; }
+      .brand-name { font-size:22px; }
+      .brand-mark { width:29px; height:29px; }
+      .universe-switch { margin-left:auto; }
+      .universe-switch button { padding:8px 9px; font-size:10px; }
+      .top-spacer { display:none; }
+      .search { order:4; position:static; width:100%; flex-basis:100%; background:#111720; }
+      .avatar { display:none; }
+      .tabs-wrap { padding:0 16px; }
+      .tabs { gap:22px; min-height:49px; }
+      .tab { height:49px; font-size:11px; }
+      .hero { min-height:370px; padding:43px 22px 60px; }
+      .hero-art { width:75%; right:-23%; opacity:.42; }
+      h1 { font-size:59px; }
+      .hero-copy p { max-width:390px; font-size:12px; }
+      .hero-index { bottom:28px; right:22px; }
+      .content { padding:9px 16px 0; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:21px 13px; }
+      .cover-title { font-size:34px; }
+      .section-heading h2 { font-size:24px; }
+      .modal { grid-template-columns:105px 1fr; gap:16px; padding:17px; max-height:90vh; }
+      .modal-copy { padding:24px 0 0; }
+      .modal-copy h2 { font-size:29px; }
+      .modal-copy p { font-size:11px; }
+      .detail-list { gap:10px; }
+      .modal-actions .btn { padding:0 11px; min-height:38px; font-size:10px; }
+      .footer { margin:42px 16px 0; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body data-theme="dc">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PANEL, accueil">
+      <span class="brand-mark">P</span><span class="brand-name">PANEL<span>.</span></span>
+    </a>
+    <div class="universe-switch" role="group" aria-label="Choisir un éditeur">
+      <button class="active" data-universe="dc" aria-pressed="true">DC COMICS</button>
+      <button data-universe="marvel" aria-pressed="false">MARVEL</button>
+    </div>
+    <div class="top-spacer"></div>
+    <label class="search" aria-label="Rechercher un comics, personnage ou auteur">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="Série, personnage, auteur..." autocomplete="off">
+    </label>
+    <div class="avatar" aria-label="Profil">P</div>
+  </header>
+  <div class="tabs-wrap"><nav class="tabs" id="tabs" aria-label="Filtrer par univers"></nav></div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow" id="hero-eyebrow">La sélection de la semaine</div>
+        <h1 id="hero-title">L'univers<br><span class="glow">vous attend.</span></h1>
+        <p id="hero-description">Des aventures légendaires aux nouveaux mondes, explorez les séries qui font vibrer les comics aujourd'hui.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-cta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7z"/></svg> Explorer la sélection</button>
+          <button class="btn btn-secondary" id="surprise-btn">À découvrir</button>
+        </div>
+      </div>
+      <div class="hero-index">COLLECTION 01 — ÉDITION NUMÉRIQUE</div>
+    </section>
+    <section class="content" aria-labelledby="shelf-title">
+      <div class="section-heading">
+        <div><h2 id="shelf-title">À la une</h2><p id="shelf-caption">Les séries incontournables du moment</p></div>
+        <button class="view-all" id="clear-filter">Tout afficher&nbsp; ↗</button>
+      </div>
+      <div class="grid" id="comic-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="footer"><span>PANEL — Une bibliothèque pour les amoureux de comics.</span><span>Œuvres et personnages © leurs éditeurs respectifs.</span></footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+      <div class="modal-cover" id="modal-cover"></div>
+      <div class="modal-copy">
+        <div class="eyebrow" id="modal-eyebrow">Fiche comics</div>
+        <h2 id="modal-title"></h2>
+        <div class="modal-subtitle" id="modal-subtitle"></div>
+        <p id="modal-description"></p>
+        <div class="detail-list" id="modal-details"></div>
+        <div class="eyebrow">Couvertures variantes</div>
+        <div class="variant-list" id="variant-list" aria-label="Couvertures variantes"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="read-button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7z"/></svg> Lire l'extrait</button>
+          <a class="btn btn-secondary" id="source-link" href="#" target="_blank" rel="noopener noreferrer">Voir la fiche officielle ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // Set COMIC_CATALOG_ENDPOINT to a same-origin proxy that returns normalized ComicVine data.
+    // Keep the ComicVine API key on the server; never place it in this client-side file.
+    window.PANEL_CONFIG = window.PANEL_CONFIG || { comicCatalogEndpoint: "" };
+
+    const categories = {
+      dc: ["Tous", "Absolute Universe", "DC All In", "Elseworlds", "Classiques"],
+      marvel: ["Tous", "Ultimate Universe", "Avengers", "X-Men (From the Ashes)", "Spider-Verse"]
+    };
+    const descriptions = {
+      "Absolute Batman": "Dans un univers sans fortune ni héritage, Bruce Wayne doit devenir le symbole d'une ville qui l'a déjà condamné. Une réinvention radicale du Chevalier noir.",
+      "Absolute Superman": "Arraché à ses racines et à son monde, Kal-El découvre une Terre qui a besoin d'espoir. Une nouvelle origine signée Jason Aaron et Rafa Sandoval.",
+      "Absolute Wonder Woman": "Élevée dans les profondeurs des Enfers, Diana porte une magie ancienne dans un monde qui a oublié les dieux.",
+      "Batman": "Gotham est une ville de secrets. Dans l'ombre, Batman mène une enquête qui le rapproche de ses propres limites.",
+      "Superman": "L'Homme d'acier se dresse face à une menace capable de bouleverser Metropolis et tout ce qu'il protège.",
+      "Absolute Flash": "Wally West court dans un monde où chaque seconde peut réécrire les règles de la réalité.",
+      "Ultimate Spider-Man": "Peter Parker obtient enfin la chance de devenir Spider-Man, mais une vie nouvelle vient avec de nouveaux dangers.",
+      "Ultimate X-Men": "Dans une nouvelle génération de mutants, Hisako Ichiki cherche sa place au milieu d'un monde qui la craint.",
+      "The Ultimates": "Un groupe de héros tente de reconstruire un monde façonné par des forces bien plus puissantes qu'eux.",
+      "Avengers": "Les héros les plus puissants de la Terre se rassemblent quand une menace dépasse les frontières de l'imaginable.",
+      "Uncanny X-Men": "Les X-Men protègent une communauté mutante en pleine reconstruction, à la frontière entre refuge et champ de bataille.",
+      "Spider-Verse": "Des héros arachnéens de tous les univers s'unissent face à une menace qui traverse les dimensions."
+    };
+    const books = [
+      {id:"ab1",universe:"dc",category:"Absolute Universe",series:"Absolute Batman",issue:"1",writer:"Scott Snyder",artist:"Nick Dragotta",date:"02 oct. 2024",tag:"NOUVEAU",characters:["Bruce Wayne","Batman"],source:"https://comicvine.gamespot.com/search/?q=Absolute+Batman+%231",a:"#6c1017",b:"#12090b"},
+      {id:"as1",universe:"dc",category:"Absolute Universe",series:"Absolute Superman",issue:"1",writer:"Jason Aaron",artist:"Rafa Sandoval",date:"06 nov. 2024",tag:"SÉRIE",characters:["Clark Kent","Superman"],source:"https://comicvine.gamespot.com/search/?q=Absolute+Superman+%231",a:"#174273",b:"#0b1721"},
+      {id:"aw1",universe:"dc",category:"Absolute Universe",series:"Absolute Wonder Woman",issue:"1",writer:"Kelly Thompson",artist:"Hayden Sherman",date:"23 oct. 2024",tag:"SÉRIE",characters:["Diana","Wonder Woman"],source:"https://comicvine.gamespot.com/search/?q=Absolute+Wonder+Woman+%231",a:"#682327",b:"#1b1018"},
+      {id:"da1",universe:"dc",category:"DC All In",series:"Batman",issue:"1",writer:"Matt Fraction",artist:"Jorge Jiménez",date:"03 sept. 2025",tag:"À LA UNE",characters:["Bruce Wayne","Batman"],source:"https://www.dc.com/comics",a:"#282f41",b:"#0a0e17"},
+      {id:"dc2",universe:"dc",category:"DC All In",series:"Superman",issue:"1",writer:"Joshua Williamson",artist:"Dan Mora",date:"21 févr. 2024",tag:"SÉRIE",characters:["Clark Kent","Superman"],source:"https://www.dc.com/comics",a:"#15508a",b:"#091321"},
+      {id:"af1",universe:"dc",category:"Absolute Universe",series:"Absolute Flash",issue:"1",writer:"Jeff Lemire",artist:"Nick Robles",date:"19 mars 2025",tag:"NOUVEAU",characters:["Wally West","Flash"],source:"https://comicvine.gamespot.com/search/?q=Absolute+Flash+%231",a:"#712219",b:"#190d10"},
+      {id:"usm1",universe:"marvel",category:"Ultimate Universe",series:"Ultimate Spider-Man",issue:"1",writer:"Jonathan Hickman",artist:"Marco Checchetto",date:"10 janv. 2024",tag:"NOUVEAU",characters:["Peter Parker","Spider-Man"],source:"https://www.marvel.com/comics/issue/110430/ultimate_spider-man_2024_1",a:"#9b1d29",b:"#160d16"},
+      {id:"ux1",universe:"marvel",category:"Ultimate Universe",series:"Ultimate X-Men",issue:"1",writer:"Peach Momoko",artist:"Peach Momoko",date:"06 mars 2024",tag:"SÉRIE",characters:["Hisako Ichiki","Armor","X-Men"],source:"https://www.marvel.com/comics/issue/110755/ultimate_x-men_2024_1",a:"#23564a",b:"#101d20"},
+      {id:"ult1",universe:"marvel",category:"Ultimate Universe",series:"The Ultimates",issue:"1",writer:"Deniz Camp",artist:"Juan Frigeri",date:"05 juin 2024",tag:"SÉRIE",characters:["Captain America","Iron Lad"],source:"https://www.marvel.com/comics",a:"#235c60",b:"#111719"},
+      {id:"av1",universe:"marvel",category:"Avengers",series:"Avengers",issue:"1",writer:"Jed MacKay",artist:"C.F. Villa",date:"17 mai 2023",tag:"INCONTOURNABLE",characters:["Captain Marvel","Iron Man","Thor"],source:"https://www.marvel.com/comics",a:"#713127",b:"#171116"},
+      {id:"uxm1",universe:"marvel",category:"X-Men (From the Ashes)",series:"Uncanny X-Men",issue:"1",writer:"Gail Simone",artist:"David Marquez",date:"07 août 2024",tag:"NOUVEAU",characters:["Rogue","Gambit","X-Men"],source:"https://www.marvel.com/comics",a:"#635129",b:"#131a1c"},
+      {id:"sv1",universe:"marvel",category:"Spider-Verse",series:"Spider-Verse",issue:"1",writer:"Dan Slott",artist:"Mark Bagley",date:"01 nov. 2023",tag:"ÉVÉNEMENT",characters:["Spider-Man","Miles Morales","Spider-Verse"],source:"https://www.marvel.com/comics",a:"#642a52",b:"#10101c"}
+    ];
+    const heroContent = {
+      dc: {title:'L’univers<br><span class="glow">vous attend.</span>', eyebrow:"La sélection de la semaine", desc:"Des aventures légendaires aux nouveaux mondes, explorez les séries qui font vibrer les comics aujourd'hui.", theme:"dc"},
+      absolute: {title:'Bienvenue dans<br><span class="glow">l’absolu.</span>', eyebrow:"Une nouvelle ère commence", desc:"Sans héritage. Sans filet. Découvrez Absolute Batman et Absolute Superman : deux héros réinventés dans un monde qui ne leur fera aucun cadeau.", theme:"absolute"},
+      marvel: {title:'Le monde<br><span class="glow">a besoin de héros.</span>', eyebrow:"Marvel — histoires légendaires", desc:"Des rues de New York aux confins du multivers, retrouvez les héros et les équipes qui ont marqué des générations.", theme:"marvel"},
+      ultimate: {title:'Un nouvel univers.<br><span class="glow">Sans limites.</span>', eyebrow:"Ultimate Universe — 2024", desc:"Une nouvelle génération, de nouvelles origines. Entrez dans l'univers Ultimate et découvrez Spider-Man, les X-Men et les Ultimates.", theme:"ultimate"}
+    };
+    const state = {universe:"dc",category:"Tous",query:"",books:[...books]};
+    const grid = document.getElementById("comic-grid");
+    const tabsEl = document.getElementById("tabs");
+
+    function currentTheme() {
+      if (state.universe === "dc" && state.category === "Absolute Universe") return "absolute";
+      if (state.universe === "marvel" && state.category === "Ultimate Universe") return "ultimate";
+      return state.universe;
+    }
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories[state.universe].forEach(category => {
+        const button = document.createElement("button");
+        button.className = "tab" + (state.category === category ? " active" : "");
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(state.category === category));
+        button.addEventListener("click", () => { state.category = category; render(); });
+        tabsEl.append(button);
+      });
+    }
+    function matches(book) {
+      if (book.universe !== state.universe) return false;
+      if (state.category !== "Tous" && book.category !== state.category) return false;
+      const haystack = [book.series,book.writer,book.artist,book.category,...(book.characters || [])].join(" ").toLocaleLowerCase("fr");
+      return haystack.includes(state.query.toLocaleLowerCase("fr"));
+    }
+    function safeResourceUrl(value) {
+      if (!value) return "";
+      try {
+        const url = new URL(value,window.location.href);
+        return url.protocol === "https:" || url.origin === window.location.origin ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+    function coverMarkup(book) {
+      const cover = document.createElement("div");
+      cover.className = "cover";
+      cover.style.setProperty("--cover-a",book.a || "#17273a");
+      cover.style.setProperty("--cover-b",book.b || "#070a10");
+      const fallback = document.createElement("div");
+      fallback.className = "cover-fallback";
+      const imprint = document.createElement("span");
+      imprint.className = "cover-brand";
+      imprint.textContent = book.universe === "dc" ? "DC COMICS" : "MARVEL";
+      const title = document.createElement("span");
+      title.className = "cover-title";
+      title.append(document.createTextNode(book.series));
+      const imprintLabel = document.createElement("small");
+      imprintLabel.textContent = book.universe === "dc" ? "DC COMICS" : "MARVEL";
+      title.append(imprintLabel);
+      const issue = document.createElement("span");
+      issue.className = "cover-issue";
+      issue.textContent = "#" + book.issue;
+      const tag = document.createElement("span");
+      tag.className = "cover-tag";
+      tag.textContent = book.tag || "SÉRIE";
+      fallback.append(imprint,title);
+      cover.append(fallback,issue,tag);
+      const coverUrl = safeResourceUrl(book.coverUrl);
+      if (coverUrl) {
+        const img = document.createElement("img");
+        img.src = coverUrl;
+        img.alt = "Couverture de " + book.series + " numéro " + book.issue;
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        cover.append(img);
+      }
+      return cover;
+    }
+    function render() {
+      document.body.dataset.theme = currentTheme();
+      renderTabs();
+      const heroKey = currentTheme();
+      const hero = heroContent[heroKey];
+      document.getElementById("hero-title").innerHTML = hero.title;
+      document.getElementById("hero-eyebrow").textContent = hero.eyebrow;
+      document.getElementById("hero-description").textContent = hero.desc;
+      const filtered = state.books.filter(matches);
+      const heading = state.category === "Tous" ? "À la une" : state.category;
+      document.getElementById("shelf-title").textContent = heading;
+      document.getElementById("shelf-caption").textContent = state.query ? "Résultats correspondant à « " + state.query + " »" : "Les séries incontournables du moment";
+      grid.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = "<strong>Aucun comics trouvé</strong>Essayez un autre titre, personnage ou auteur.";
+        grid.append(empty);
+        return;
+      }
+      filtered.forEach(book => {
+        const card = document.createElement("article");
+        card.className = "comic-card";
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-label",book.series + " numéro " + book.issue + ", ouvrir les détails");
+        card.append(coverMarkup(book));
+        const info = document.createElement("div");
+        info.className = "card-info";
+        const series = document.createElement("div");
+        series.className = "card-series";
+        const name = document.createElement("h3");
+        name.textContent = book.series;
+        const issue = document.createElement("span");
+        issue.textContent = "#" + book.issue;
+        series.append(name,issue);
+        const creators = document.createElement("div");
+        creators.className = "creators";
+        creators.textContent = book.writer + " · " + book.artist;
+        const date = document.createElement("div");
+        date.className = "release";
+        date.textContent = "Sortie · " + book.date;
+        info.append(series,creators,date);
+        card.append(info);
+        card.addEventListener("click",() => openModal(book));
+        card.addEventListener("keydown",event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openModal(book); } });
+        grid.append(card);
+      });
+    }
+    function openModal(book) {
+      const holder = document.getElementById("modal-cover");
+      holder.replaceChildren(coverMarkup(book));
+      holder.querySelector(".cover").style.height = "100%";
+      document.getElementById("modal-title").textContent = book.series + " #" + book.issue;
+      document.getElementById("modal-subtitle").textContent = book.category + " · " + book.date;
+      document.getElementById("modal-description").textContent = book.description || descriptions[book.series] || "Une aventure incontournable à découvrir dans cet univers.";
+      const detailContainer = document.getElementById("modal-details");
+      detailContainer.replaceChildren();
+      [["Scénario",book.writer],["Dessin",book.artist],["Éditeur",book.universe === "dc" ? "DC Comics" : "Marvel Comics"],["Parution",book.date]].forEach(([label,value]) => {
+        const detail = document.createElement("div");
+        detail.append(document.createTextNode(label));
+        const valueElement = document.createElement("b");
+        valueElement.textContent = value;
+        detail.append(valueElement);
+        detailContainer.append(detail);
+      });
+      const variants = document.getElementById("variant-list");
+      variants.replaceChildren();
+      if (Array.isArray(book.variantCovers) && book.variantCovers.length) {
+        book.variantCovers.slice(0,5).forEach((variant,index) => {
+          const item = document.createElement("div");
+          item.className = "variant";
+          item.setAttribute("aria-label",variant.label || "Couverture variante " + (index + 1));
+          const variantUrl = safeResourceUrl(variant.coverUrl);
+          if (variantUrl) {
+            const image = document.createElement("img");
+            image.src = variantUrl;
+            image.alt = variant.label || "Couverture variante";
+            image.loading = "lazy";
+            image.style.cssText = "width:100%;height:100%;object-fit:cover";
+            image.onerror = () => image.remove();
+            item.append(image);
+          } else {
+            item.textContent = variant.label || "VAR";
+          }
+          variants.append(item);
+        });
+      } else {
+        const noVariants = document.createElement("span");
+        noVariants.className = "creators";
+        noVariants.textContent = "Aucune variante renseignée.";
+        variants.append(noVariants);
+      }
+      document.getElementById("modal-eyebrow").textContent = book.universe === "dc" ? "Collection DC Comics" : "Collection Marvel";
+      document.getElementById("source-link").href = safeResourceUrl(book.source) || "#";
+      document.getElementById("modal-backdrop").classList.add("open");
+      document.getElementById("modal-close").focus();
+      document.body.style.overflow = "hidden";
+      document.getElementById("read-button").onclick = () => {
+        showToast(book.previewUrl ? "Ouverture de l'extrait…" : "L'extrait numérique n'est pas disponible pour cette fiche.");
+        const previewUrl = safeResourceUrl(book.previewUrl);
+        if (previewUrl) window.open(previewUrl,"_blank","noopener,noreferrer");
+      };
+    }
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"),2600);
+    }
+    document.querySelectorAll("[data-universe]").forEach(button => button.addEventListener("click",() => {
+      state.universe = button.dataset.universe;
+      state.category = "Tous";
+      document.querySelectorAll("[data-universe]").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",String(active));
+      });
+      render();
+    }));
+    document.getElementById("search").addEventListener("input",event => { state.query = event.target.value.trim(); render(); });
+    document.getElementById("clear-filter").addEventListener("click",() => {
+      state.category = "Tous";
+      state.query = "";
+      document.getElementById("search").value = "";
+      render();
+    });
+    document.getElementById("hero-cta").addEventListener("click",() => document.getElementById("shelf-title").scrollIntoView({behavior:"smooth",block:"center"}));
+    document.getElementById("surprise-btn").addEventListener("click",() => {
+      const visible = state.books.filter(matches);
+      if (visible.length) openModal(visible[Math.floor(Math.random()*visible.length)]);
+    });
+    document.getElementById("modal-close").addEventListener("click",closeModal);
+    document.getElementById("modal-backdrop").addEventListener("click",event => { if (event.target.id === "modal-backdrop") closeModal(); });
+    document.addEventListener("keydown",event => { if (event.key === "Escape") closeModal(); });
+
+    async function loadComicVineProxy() {
+      const endpoint = window.PANEL_CONFIG.comicCatalogEndpoint;
+      if (!endpoint) return;
+      try {
+        const response = await fetch(endpoint,{headers:{Accept:"application/json"}});
+        if (!response.ok) throw new Error("Comic catalog request failed (" + response.status + ")");
+        const payload = await response.json();
+        if (!Array.isArray(payload.items)) throw new Error("Invalid comic catalog response: expected an items array.");
+        const externalBooks = payload.items.map(item => ({
+          id:String(item.id), universe:item.publisher === "Marvel" ? "marvel" : "dc",
+          category:item.category || "Tous", series:String(item.series || item.name || "Comics"),
+          issue:String(item.issue || item.issueNumber || "1"), writer:String(item.writer || "Équipe créative à confirmer"),
+          artist:String(item.artist || "Équipe créative à confirmer"), date:String(item.date || item.releaseDate || "Date à confirmer"),
+          tag:item.tag || "COMICS", source:item.sourceUrl || item.detailUrl || "#", coverUrl:item.coverUrl || "",
+          description:item.description || "", previewUrl:item.previewUrl || "",
+          characters:Array.isArray(item.characters) ? item.characters.map(String) : [],
+          variantCovers:Array.isArray(item.variantCovers) ? item.variantCovers.filter(variant => variant && typeof variant === "object").map(variant => ({
+            label:String(variant.label || ""), coverUrl:String(variant.coverUrl || "")
+          })) : []
+        }));
+        state.books = [...externalBooks,...books];
+        render();
+      } catch (error) {
+        console.error("Chargement du catalogue ComicVine impossible :",error);
+        showToast("Le catalogue distant est indisponible. Les fiches de démonstration restent accessibles.");
+      }
+    }
+    render();
+    loadComicVineProxy();
+  </script>
+</body>
+</html>
